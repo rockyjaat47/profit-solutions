@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "3"  # bump on deploy to bust caches
+V = "4"  # bump on deploy to bust caches
 
 PHONE = "+91 78610 21958"
 TEL = "+917861021958"
@@ -88,7 +88,7 @@ def header(active):
   <div class="ts-r"><span>{ic("clock")}{HOURS}</span><span>{ic("pin")}Nikol, Ahmedabad</span></div>
 </div></div>
 <header class="header over"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="ProFit Solutions home"><img src="assets/img/logo-mark.png" alt="ProFit Solutions logo" width="46" height="46"><span><b>ProFit Solutions</b><small>Human Resource Services</small></span></a>
+  <a class="brand" href="index.html" aria-label="ProFit Solutions home"><img src="assets/img/logo-mark.png" alt="ProFit Solutions logo" width="46" height="46"><span><b>ProFit Solutions</b><small>Your Growth Is Our Mission</small></span></a>
   <nav class="nav" aria-label="Primary">{links}</nav>
   <span class="hdr-cta">{btn("contact.html", "Hire Talent")}</span>
   <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -108,7 +108,7 @@ def footer():
     return f'''
 <footer class="footer"><div class="wrap">
   <div class="f-top">
-    <div><a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="" width="46" height="46"><span><b>ProFit Solutions</b><small>Human Resource Services</small></span></a>
+    <div><a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="" width="46" height="46"><span><b>ProFit Solutions</b><small>Your Growth Is Our Mission</small></span></a>
       <p>Your trusted HR partner for recruitment, compliances and payroll — helping businesses across India grow with quality, transparency and speed.</p>
       <div class="socials"><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="ProFit Solutions on LinkedIn">{ic("linkedin")}</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a></div></div>
     <div><h4>Company</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
@@ -120,7 +120,7 @@ def footer():
       <li>{ic("mail")}<span><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{EMAIL2}">{EMAIL2}</a></span></li>
       <li>{ic("clock")}<span>{HOURS}</span></li></ul></div>
   </div>
-  <div class="f-logo"><span class="ln"></span><a href="index.html" class="f-logo-card" aria-label="ProFit Solutions — Your Growth Is Our Mission"><img src="assets/img/logo-full.jpg" alt="ProFit Solutions — Your Growth Is Our Mission" loading="lazy" width="1291" height="1285"></a><span class="ln"></span></div>
+  <div class="f-big" aria-hidden="true"><svg viewBox="0 0 1000 150" preserveAspectRatio="xMidYMid meet"><text x="500" y="122" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">ProFit Solutions</text></svg></div>
   <div class="f-bot"><span>© <span id="yr">2026</span> ProFit Solutions. All rights reserved.</span><span>Human Resource Services · Recruitment · Compliances · Payroll · Ahmedabad, Gujarat</span></div>
 </div></footer>
 <a class="wa-float" href="{wa_link("Hi ProFit Solutions! I'd like to know more about your services.")}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="bubble">Need hiring help? Chat with us 👋</span><span class="btnwa">{WA_SVG}</span></a>
