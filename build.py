@@ -3,14 +3,17 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "1"  # bump on deploy to bust caches
+V = "2"  # bump on deploy to bust caches
 
-PHONE = "+91 76229 27564"
-TEL = "+917622927564"
+PHONE = "+91 78610 21958"
+TEL = "+917861021958"
+PHONE2 = "+91 99242 91958"
+TEL2 = "+919924291958"
+WA_DISP = "+91 76229 27564"
 WA = "917622927564"
 EMAIL = "info@profitsolutions.co.in"
 EMAIL2 = "sales.profitsolutions@gmail.com"
-ADDR = "104, First Floor, Shreenathji Apt., Jivanwadi, Nikol, Ahmedabad – 382350"
+ADDR = "405, 4th Floor, Gravity Retail & Work Spaces, Nikol, Ahmedabad – 380028"
 HOURS = "Mon – Sat · 10:00 AM – 7:00 PM"
 
 def ic(name, cls=""):
@@ -100,7 +103,7 @@ def footer():
       <li><a href="services.html#payroll">Payroll Management</a></li><li><a href="services.html#training">Training &amp; Skilling</a></li></ul></div>
     <div><h4>Get in touch</h4><ul class="f-contact">
       <li>{ic("pin")}<span>{ADDR}</span></li>
-      <li>{ic("phone")}<a href="tel:{TEL}">{PHONE}</a></li>
+      <li>{ic("phone")}<span><a href="tel:{TEL}">{PHONE}</a><br><a href="tel:{TEL2}">{PHONE2}</a></span></li>
       <li>{ic("mail")}<span><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{EMAIL2}">{EMAIL2}</a></span></li>
       <li>{ic("clock")}<span>{HOURS}</span></li></ul></div>
   </div>
@@ -516,8 +519,9 @@ def contact():
   <div class="cinfo">
     <span class="eyebrow">Get in touch</span>
     <h2 class="h2 rv" style="margin-bottom:20px">Let's <span class="hl-navy">talk.</span></h2>
-    <a class="cbox wa rv" href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="icn">{WA_SVG}</span><span><small>WhatsApp</small><b>{PHONE}</b></span></a>
+    <a class="cbox wa rv" href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="icn">{WA_SVG}</span><span><small>WhatsApp</small><b>{WA_DISP}</b></span></a>
     <a class="cbox rv" href="tel:{TEL}"><span class="icn">{ic("phone")}</span><span><small>Call us</small><b>{PHONE}</b></span></a>
+    <a class="cbox rv" href="tel:{TEL2}"><span class="icn">{ic("phone")}</span><span><small>Alternate number</small><b>{PHONE2}</b></span></a>
     <div class="cbox rv"><span class="icn">{ic("mail")}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a><a href="mailto:{EMAIL2}">{EMAIL2}</a></span></div>
     <div class="cbox rv"><span class="icn">{ic("pin")}</span><span><small>Office</small><b>{ADDR}</b></span></div>
     <div class="cbox rv"><span class="icn">{ic("clock")}</span><span><small>Business hours</small><b>{HOURS}</b></span></div>
@@ -541,7 +545,7 @@ def contact():
 </div></section>
 
 <section class="sec-sm"><div class="wrap"><div class="map rv">
-  <iframe title="ProFit Solutions office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Shreenathji%20Apartment%2C%20Jivanwadi%2C%20Nikol%2C%20Ahmedabad%20382350&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+  <iframe title="ProFit Solutions office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Gravity%20Retail%20%26%20Work%20Spaces%2C%20Nikol%2C%20Ahmedabad%20380028&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
 </div></div></section>
 
 <section class="sec"><div class="wrap why">
@@ -551,7 +555,7 @@ def contact():
 </div></section>
 '''
     page("contact.html", "Contact Us | ProFit Solutions — Recruitment Agency in Ahmedabad",
-         "Contact ProFit Solutions, Nikol, Ahmedabad. Call or WhatsApp +91 76229 27564 or email info@profitsolutions.co.in for recruitment, staffing and payroll services.", body)
+         "Contact ProFit Solutions, Nikol, Ahmedabad. Call +91 78610 21958 / +91 99242 91958, WhatsApp +91 76229 27564 or email info@profitsolutions.co.in for recruitment, staffing and payroll services.", body)
 
 if __name__ == "__main__":
     home(); about(); services(); careers(); contact()
