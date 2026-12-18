@@ -3,17 +3,20 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "2"  # bump on deploy to bust caches
+V = "3"  # bump on deploy to bust caches
 
 PHONE = "+91 78610 21958"
 TEL = "+917861021958"
 PHONE2 = "+91 99242 91958"
 TEL2 = "+919924291958"
-WA_DISP = "+91 76229 27564"
-WA = "917622927564"
+WA_DISP = "+91 78610 21958"   # company WhatsApp (general enquiries)
+WA = "917861021958"
+WA_JOBS = "919924291958"        # job applications (Ravindra)
+WA_JOBS_DISP = "+91 99242 91958"
+LINKEDIN = "https://in.linkedin.com/company/profit-solutions-india"
 EMAIL = "info@profitsolutions.co.in"
 EMAIL2 = "sales.profitsolutions@gmail.com"
-ADDR = "405, 4th Floor, Gravity Retail & Work Spaces, Nikol, Ahmedabad – 380028"
+ADDR = "402, 4th Floor, Gravity Retail & Work Spaces, Nikol, Ahmedabad – 380028"
 HOURS = "Mon – Sat · 10:00 AM – 7:00 PM"
 
 def ic(name, cls=""):
@@ -43,6 +46,9 @@ def ic(name, cls=""):
         "check": '<path d="M5 12l5 5L20 7"/>',
         "heart": '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
         "trend": '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+        "chev": '<path d="m6 9 6 6 6-6"/>',
+        "x": '<path d="M18 6 6 18M6 6l12 12"/>',
+        "file": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
         "compass": '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
         "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>',
         "insta": '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/>',
@@ -57,15 +63,24 @@ def btn(href, label, kind="gold", icon="arrow", extra=""):
     i = WA_SVG if icon == "wa" else ic(icon)
     return f'<a class="btn btn-{kind}" href="{href}"{target}{extra}>{label}<span class="ic">{i}</span></a>'
 
-def wa_link(msg):
+def wa_link(msg, num=None):
     from urllib.parse import quote
-    return f"https://wa.me/{WA}?text={quote(msg)}"
+    return f"https://wa.me/{num or WA}?text={quote(msg)}"
 
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Services"),
        ("careers.html", "Career & Reviews"), ("contact.html", "Contact Us")]
 
+def mega():
+    cols = "".join(f'''<div class="mm-col"><a class="mm-h" href="services.html#{c["id"]}">{c["title"]}</a><ul>{"".join(f'<li><a href="services.html#{x["id"]}">{x["title"]}</a></li>' for x in c["items"])}</ul></div>''' for c in CATS)
+    return f'<div class="mega"><div class="mega-in">{cols}</div></div>'
+
 def header(active):
-    links = "".join(f'<a href="{h}"{" class=\"active\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    def lk(h, t):
+        on = " active" if h == active else ""
+        if h == "services.html":
+            return f'<div class="has-mega"><a class="mm-trigger{on}" href="{h}">{t}{ic("chev")}</a>{mega()}</div>'
+        return f'<a class="{on.strip()}" href="{h}">{t}</a>'
+    links = "".join(lk(h, t) for h, t in NAV)
     mlinks = "".join(f'<a class="m" href="{h}">{t}<span>0{i+1}</span></a>' for i, (h, t) in enumerate(NAV))
     return f'''
 <div class="topstrip"><div class="wrap">
@@ -73,12 +88,12 @@ def header(active):
   <div class="ts-r"><span>{ic("clock")}{HOURS}</span><span>{ic("pin")}Nikol, Ahmedabad</span></div>
 </div></div>
 <header class="header over"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="ProFit Solutions home"><img src="assets/img/logo.png" alt="ProFit Solutions logo" width="44" height="46"><span><b>ProFit Solutions</b><small>Recruitment · Staffing · Payroll</small></span></a>
+  <a class="brand" href="index.html" aria-label="ProFit Solutions home"><img src="assets/img/logo-mark.png" alt="ProFit Solutions logo" width="46" height="46"><span><b>ProFit Solutions</b><small>Human Resource Services</small></span></a>
   <nav class="nav" aria-label="Primary">{links}</nav>
   <span class="hdr-cta">{btn("contact.html", "Hire Talent")}</span>
   <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
-<div class="mobile-nav">{mlinks}{btn(wa_link("Hi ProFit Solutions, I would like to know more about your services."), "Chat on WhatsApp", "wa", "wa")}</div>'''
+<div class="mobile-nav">{mlinks}<div class="m-sub">{"".join(f'<a href="services.html#{c["id"]}">{c["title"]}</a>' for c in CATS)}</div>{btn(wa_link("Hi ProFit Solutions, I would like to know more about your services."), "Chat on WhatsApp", "wa", "wa")}</div>'''
 
 def cta():
     return f'''
@@ -93,25 +108,24 @@ def footer():
     return f'''
 <footer class="footer"><div class="wrap">
   <div class="f-top">
-    <div><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="44" height="46"><span><b>ProFit Solutions</b><small>Recruitment · Staffing · Payroll</small></span></a>
-      <p>Your trusted recruitment partner — connecting businesses across India with people who make a difference, with quality, transparency and speed.</p>
-      <div class="socials"><a href="#" aria-label="LinkedIn">{ic("linkedin")}</a><a href="#" aria-label="Instagram">{ic("insta")}</a><a href="#" aria-label="Facebook">{ic("fb")}</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a></div></div>
+    <div><a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="" width="46" height="46"><span><b>ProFit Solutions</b><small>Human Resource Services</small></span></a>
+      <p>Your trusted HR partner for recruitment, compliances and payroll — helping businesses across India grow with quality, transparency and speed.</p>
+      <div class="socials"><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="ProFit Solutions on LinkedIn">{ic("linkedin")}</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a></div></div>
     <div><h4>Company</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
-    <div><h4>Services</h4><ul>
-      <li><a href="services.html#permanent">Permanent Recruitment</a></li><li><a href="services.html#staffing">Contract Staffing</a></li>
-      <li><a href="services.html#executive">Executive Search</a></li><li><a href="services.html#campus">Campus Recruitment</a></li>
-      <li><a href="services.html#payroll">Payroll Management</a></li><li><a href="services.html#training">Training &amp; Skilling</a></li></ul></div>
+    <div><h4>Services</h4><ul>{"".join(f'<li><a href="services.html#{c["id"]}">{c["title"]}</a></li>' for c in CATS)}
+      <li><a href="services.html#statutory-compliance">Statutory Compliance</a></li><li><a href="services.html#payroll-outsourcing">Payroll Outsourcing</a></li></ul></div>
     <div><h4>Get in touch</h4><ul class="f-contact">
       <li>{ic("pin")}<span>{ADDR}</span></li>
       <li>{ic("phone")}<span><a href="tel:{TEL}">{PHONE}</a><br><a href="tel:{TEL2}">{PHONE2}</a></span></li>
       <li>{ic("mail")}<span><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{EMAIL2}">{EMAIL2}</a></span></li>
       <li>{ic("clock")}<span>{HOURS}</span></li></ul></div>
   </div>
-  <div class="f-big" aria-hidden="true">ProFit Solutions</div>
-  <div class="f-bot"><span>© <span id="yr">2026</span> ProFit Solutions. All rights reserved.</span><span>Recruitment &amp; Workforce Solutions · Ahmedabad, Gujarat</span></div>
+  <div class="f-logo"><span class="ln"></span><a href="index.html" class="f-logo-card" aria-label="ProFit Solutions — Your Growth Is Our Mission"><img src="assets/img/logo-full.jpg" alt="ProFit Solutions — Your Growth Is Our Mission" loading="lazy" width="1291" height="1285"></a><span class="ln"></span></div>
+  <div class="f-bot"><span>© <span id="yr">2026</span> ProFit Solutions. All rights reserved.</span><span>Human Resource Services · Recruitment · Compliances · Payroll · Ahmedabad, Gujarat</span></div>
 </div></footer>
 <a class="wa-float" href="{wa_link("Hi ProFit Solutions! I'd like to know more about your services.")}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="bubble">Need hiring help? Chat with us 👋</span><span class="btnwa">{WA_SVG}</span></a>
-<button class="to-top" aria-label="Back to top">{ic("up")}</button>'''
+<button class="to-top" aria-label="Back to top">{ic("up")}</button>
+<div class="cur-ring" aria-hidden="true"></div><div class="cur-dot" aria-hidden="true"></div>'''
 
 def page(fname, title, desc, body):
     html = f'''<!doctype html>
@@ -124,8 +138,9 @@ def page(fname, title, desc, body):
 <meta name="theme-color" content="#0a2350">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="assets/img/hero-growth.webp">
-<link rel="icon" href="assets/img/logo.png">
+<meta property="og:image" content="assets/img/logo-full.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v={V}">
@@ -145,8 +160,8 @@ def page(fname, title, desc, body):
 
 def phero(img, crumb, eyebrow, h1, lead, ctas=""):
     return f'''
-<section class="hero phero">
-  <div class="hero-bg"><img src="assets/img/{img}" alt=""></div>
+<section class="hero phero{" plain" if not img else ""}">
+  {f'<div class="hero-bg"><img src="assets/img/{img}" alt=""></div>' if img else '<div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>'}
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div>
     <h1>{h1}</h1>
@@ -160,7 +175,6 @@ def lines(*ls):
     return "".join(f'<span class="line"><span>{l}</span></span>' for l in ls)
 
 # ------------------------------------------------------------------ data
-BANNERS = {"find-hire-grow.webp","hero-growth.webp","teams-tomorrow.webp","talent-opportunity.webp"}
 SERVICES = [
     ("permanent", "Permanent Recruitment", "Core service", "search", "team-meeting.webp",
      "Find the right talent through our structured recruitment process. We source, screen and shortlist candidates who match your requirements and align with your culture."),
@@ -175,8 +189,9 @@ SERVICES = [
     ("training", "Training & Skilling", "Upskill teams", "book", "workspace.webp",
      "Customised training programmes that build future-ready skills, boost productivity and improve retention."),
 ]
+from services_data import CATS, DOCX
 INDUSTRIES = ["Manufacturing", "IT & Software", "Logistics & Supply Chain", "Pharmaceuticals",
-              "Construction", "BFSI (Banking & Finance)", "FMCG", "Healthcare", "Engineering", "Retail & E-commerce",
+              "Construction", "Finance & Accounting", "FMCG", "Healthcare", "Engineering", "Retail & E-commerce",
               "Energy & Infrastructure", "Telecom"]
 PROCESS = [
     ("Understanding Requirements", "We take the time to understand your specific needs, role expectations and company culture."),
@@ -204,9 +219,9 @@ TESTIMONIALS = [
 # ------------------------------------------------------------------ HOME
 def home():
     svc_items = "".join(f'''
-      <div class="svc-item{" on" if i == 0 else ""}" data-tag="{s[2]}" data-desc="{s[5]}">
-        <span class="num">0{i+1}</span><h3>{s[1]}</h3><span class="arr">{ic("arrow")}</span></div>''' for i, s in enumerate(SERVICES))
-    svc_imgs = "".join(f'<img src="assets/img/{s[4]}" alt=""{" class=\"on\"" if i == 0 else ""} loading="lazy">' for i, s in enumerate(SERVICES))
+      <div class="svc-item{" on" if i == 0 else ""}" data-tag="{c["tag"]}" data-desc="{c["short"]}" data-href="services.html#{c["id"]}">
+        <span class="num">0{i+1}</span><h3>{c["title"]}</h3><span class="arr">{ic("arrow")}</span></div>''' for i, c in enumerate(CATS))
+    svc_imgs = "".join(f'<img src="assets/img/{c["crop"]}" alt=""{" class=\"on\"" if i == 0 else ""} loading="lazy">' for i, c in enumerate(CATS))
     chips = "".join(f'<span class="chip"><i></i>{x}</span>' for x in INDUSTRIES) * 2
     steps = "".join(f'<div class="step rv d{i%3+1}"><div class="big">0{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(PROCESS))
     why = "".join(f'<div class="row rv"><span class="num">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (_, t, d) in enumerate(WHY))
@@ -216,7 +231,7 @@ def home():
 <section class="hero">
   <div class="hero-bg"><img src="assets/img/team-meeting.webp" alt="ProFit Solutions team in a hiring discussion" fetchpriority="high"></div>
   <div class="wrap">
-    <span class="eyebrow light">Recruitment · Staffing · Payroll</span>
+    <span class="eyebrow light">Recruitment · Compliances · Payroll</span>
     <h1>{lines("Connecting", 'Talent with', '<span class="hl">Opportunity.</span>')}</h1>
     <p class="lead">At ProFit Solutions, we provide reliable recruitment and outsourcing services that help businesses grow with the right people — with a commitment to quality, transparency and speed.</p>
     <div class="ctas">{btn("contact.html", "Get Started")}{btn("services.html", "Explore Services", "ghost")}</div>
@@ -242,18 +257,18 @@ def home():
     </div>
   </div>
   <div class="pillars">
-    <div class="pillar rv d1"><div class="top"><span class="icn">{ic("users")}</span><span class="num">01</span></div><div><h3>Recruit</h3><p>Permanent, executive and campus hiring with a structured, quality-first process.</p></div></div>
-    <div class="pillar rv d2"><div class="top"><span class="icn">{ic("layers")}</span><span class="num">02</span></div><div><h3>Staff</h3><p>Flexible contract staffing to scale your workforce for projects and seasonal demand.</p></div></div>
-    <div class="pillar rv d3"><div class="top"><span class="icn">{ic("wallet")}</span><span class="num">03</span></div><div><h3>Manage</h3><p>Payroll, compliance and training — the people operations that keep you moving.</p></div></div>
+    <a href="services.html#recruitment" class="pillar rv d1"><div class="top"><span class="icn">{ic("users")}</span><span class="num">01</span></div><div><h3>Recruitment</h3><p>Permanent, executive and campus hiring plus contract staffing — with a structured, quality-first process.</p></div></a>
+    <a href="services.html#compliances" class="pillar rv d2"><div class="top"><span class="icn">{ic("shield")}</span><span class="num">02</span></div><div><h3>Compliances</h3><p>Statutory, factory, establishment and vendor compliance support — simplifying compliance, strengthening your business.</p></div></a>
+    <a href="services.html#payroll" class="pillar rv d3"><div class="top"><span class="icn">{ic("wallet")}</span><span class="num">03</span></div><div><h3>Payroll</h3><p>Accurate payroll, transparent processes and a better employee experience — for startups to enterprises.</p></div></a>
   </div>
 </div></section>
 
 <section class="sec white"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">02 — What we do</span><h2 class="rv">Six ways we help<br>you <span class="hl-navy">hire better.</span></h2></div>
-    <div class="rv"><p>One partner for your entire talent journey — from the first job description to payroll on day thirty and beyond.</p><div style="margin-top:22px">{btn("services.html", "View all services", "line")}</div></div></div>
+  <div class="sec-head"><div><span class="eyebrow">02 — What we do</span><h2 class="rv">Complete HR services.<br><span class="hl-navy">One trusted partner.</span></h2></div>
+    <div class="rv"><p>Recruitment, compliances, payroll and more — one partner for your entire HR journey, from the first hire to payroll on day thirty and beyond.</p><div style="margin-top:22px">{btn("services.html", "View all services", "line")}</div></div></div>
   <div class="svc">
     <div class="svc-list">{svc_items}</div>
-    <div class="svc-panel">{svc_imgs}<div class="txt"><span class="tag">{SERVICES[0][2]}</span><h3 style="font-size:34px;margin-bottom:12px">{SERVICES[0][1]}</h3><p>{SERVICES[0][5]}</p><a class="more" href="services.html">Learn more {ic("arrow")}</a></div></div>
+    <div class="svc-panel">{svc_imgs}<div class="txt"><span class="tag">{CATS[0]["tag"]}</span><h3 style="font-size:34px;margin-bottom:12px">{CATS[0]["title"]}</h3><p>{CATS[0]["short"]}</p><a class="more" href="services.html#{CATS[0]["id"]}">Learn more {ic("arrow")}</a></div></div>
   </div>
 </div></section>
 
@@ -273,22 +288,22 @@ def home():
 <section class="sec white"><div class="wrap why">
   <div class="why-side"><span class="eyebrow">05 — Why choose us</span><h2 class="h2 rv">Principles<br>before <span class="hl-navy">promises.</span></h2>
     <p class="muted rv" style="margin-top:20px;max-width:380px">Every placement reflects our name. Here's what you can hold us to on every engagement.</p>
-    <div class="band rv" style="margin-top:30px"><img src="assets/img/find-hire-grow.webp" alt="Find. Hire. Grow. — Your trusted recruitment partner" loading="lazy"></div></div>
+    <div style="margin-top:30px" class="rv">{btn("contact.html", "Work with us", "navy")}</div></div>
   <div class="why-list">{why}</div>
 </div></section>
 
 <section class="sec dark"><div class="wrap tst-wrap">
-  <div class="tst-img rv"><img src="assets/img/consultation.webp" alt="ProFit consultant meeting a client" loading="lazy"></div>
-  <div><span class="eyebrow">06 — Client voices</span>
+  <div class="tst-side rv"><span class="eyebrow">06 — Client voices</span><h2 class="h2" style="margin-top:18px">Trusted by<br><span class="hl">440+ clients.</span></h2>
+    <div class="tst-score"><b>4.9</b><span><span class="stars" style="margin:0">★★★★★</span><small>Average client rating</small></span></div></div>
+  <div>
     <div class="tst" style="margin-top:30px">{qs}</div>
     <div class="tst-ctrl"><button class="tst-prev" aria-label="Previous">{ic("arrow-l")}</button><button class="tst-next" aria-label="Next">{ic("arrow")}</button><span class="count">01 / 04</span>
     <a href="careers.html#reviews" style="margin-left:auto;color:var(--gold);font-weight:700">All reviews →</a></div></div>
 </div></section>
 
-<section class="sec-sm"><div class="wrap"><div class="band rv"><img src="assets/img/teams-tomorrow.webp" alt="Building stronger teams for a brighter tomorrow" loading="lazy"></div></div></section>
 '''
-    page("index.html", "ProFit Solutions | Recruitment, Staffing & Payroll Services in Ahmedabad",
-         "ProFit Solutions — trusted recruitment agency in Ahmedabad. Permanent recruitment, contract staffing, executive search, campus hiring, payroll and training across India.", body)
+    page("index.html", "ProFit Solutions | Human Resource Services — Recruitment, Compliances & Payroll in Ahmedabad",
+         "ProFit Solutions — Human Resource Services in Ahmedabad. Recruitment, statutory & labour compliance, payroll outsourcing, training and HR consulting for businesses across India.", body)
 
 # ------------------------------------------------------------------ ABOUT
 def about():
@@ -298,7 +313,7 @@ def about():
             ("handshake", "Partnership", "Long-term relationships over one-time deals.")]
     v = "".join(f'<div class="pillar rv d{i+1}"><div class="top"><span class="icn">{ic(a)}</span><span class="num">0{i+1}</span></div><div><h3>{t}</h3><p>{d}</p></div></div>' for i, (a, t, d) in enumerate(vals))
     why = "".join(f'<div class="row rv"><span class="num">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (_, t, d) in enumerate(WHY))
-    body = phero("workspace.webp", "About Us", "About ProFit Solutions",
+    body = phero("consultation.webp", "About Us", "About ProFit Solutions",
                  lines("Your Trusted", '<span class="hl">Recruitment</span>', "Partner."),
                  "A recruitment and workforce solutions company helping businesses across India grow with the right people since day one.") + f'''
 
@@ -333,20 +348,10 @@ def about():
   <div class="pillars" style="grid-template-columns:repeat(4,1fr);margin-top:0">{v}</div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">Inside ProFit</span><h2 class="rv">Where great<br>hires <span class="hl-navy">begin.</span></h2></div><p class="rv">Our Nikol, Ahmedabad office — where our recruiters, payroll specialists and consultants work for you.</p></div>
-  <div class="gallery rv">
-    <figure><img src="assets/img/workspace.webp" alt="Recruiter workstations" loading="lazy"><figcaption>Recruitment floor</figcaption></figure>
-    <figure><img src="assets/img/office-cabin.webp" alt="Office cabin" loading="lazy"><figcaption>Consultation cabin</figcaption></figure>
-    <figure><img src="assets/img/remote-interview.webp" alt="Virtual interview" loading="lazy"><figcaption>Virtual interviews</figcaption></figure>
-    <figure><img src="assets/img/team-meeting.webp" alt="Team meeting" loading="lazy"><figcaption>Client strategy</figcaption></figure>
-    <figure><img src="assets/img/consultation.webp" alt="Executive consultation" loading="lazy"><figcaption>Executive search</figcaption></figure>
-  </div>
-</div></section>
 
 <section class="sec white"><div class="wrap why">
   <div class="why-side"><span class="eyebrow">Why choose us</span><h2 class="h2 rv">The ProFit<br><span class="hl-navy">difference.</span></h2>
-    <div class="band rv" style="margin-top:30px"><img src="assets/img/talent-opportunity.webp" alt="Connecting talent with opportunity" loading="lazy"></div></div>
+    <p class="muted rv" style="margin-top:20px;max-width:380px">From the first shortlist to monthly payroll and compliance — what you can expect from us every day.</p></div>
   <div class="why-list">{why}</div>
 </div></section>
 '''
@@ -355,74 +360,58 @@ def about():
 
 # ------------------------------------------------------------------ SERVICES
 def services():
-    nav = "".join(f'<a href="#{s[0]}"{" class=\"on\"" if i == 0 else ""}><span>0{i+1}</span>{s[1]}</a>' for i, s in enumerate(SERVICES))
-    nav += f'<a href="#consulting"><span>07</span>Business Consulting</a>'
-    def block(i, key, title, sub, icon, img, intro, extra, cta_msg):
-        return f'''
-<article class="svc-block rv" id="{key}">
-  <div class="hd"><div><span class="num">SERVICE 0{i}</span><h2>{title}</h2><div class="sub">{sub}</div></div><span class="icn">{ic(icon)}</span></div>
-  {intro}
-  {f'<div class="img{" banner" if img in BANNERS else ""}"><img src="assets/img/{img}" alt="{title}" loading="lazy"></div>' if img else ''}
-  {extra}
-  <div class="foot">{btn(wa_link(cta_msg), "Enquire on WhatsApp", "wa", "wa")}{btn("contact.html#form", "Send requirement", "line")}</div>
-</article>'''
-    blocks = "".join([
-        block(1, "permanent", "Permanent Recruitment", "We are all about people. Permanently.", "search", "find-hire-grow.webp",
-          "<p>In today's competitive market, attracting and retaining top talent is a critical differentiator. Our Permanent Recruitment services connect your organisation with high-quality professionals for long-term roles — we go beyond filling vacancies to build teams that drive real business impact.</p><p>We combine sectoral expertise, AI-powered recruitment tools and a rich pool of active and passive candidates to improve hiring effectiveness while reducing time-to-hire. Our skill-bucket approach maps each candidate's technical and soft skills to your business needs and culture.</p>",
-          f'''<h3>Leveraging innovation in talent acquisition</h3><div class="feat">
-          <div><b>AI-Driven Sourcing</b><p>Advanced algorithms to identify and engage high-potential candidates efficiently.</p></div>
-          <div><b>Market Intelligence</b><p>Real-time insights on workforce trends, salary benchmarks and skill availability.</p></div>
-          <div><b>Skill Assessment Tools</b><p>Modern tools to evaluate technical and behavioural competencies.</p></div>
-          <div><b>Digital Platforms</b><p>Multi-channel sourcing via social, targeted campaigns and niche talent platforms.</p></div></div>
-          <h3>A candidate-centric approach</h3><p>We prioritise diversity, inclusion and the candidate experience. Transparent communication throughout the journey improves their experience — and strengthens your employer brand.</p>''',
-          "Hi ProFit Solutions, I'm interested in Permanent Recruitment services."),
-        block(2, "staffing", "Contract & General Staffing", "Flexible, compliant and scalable workforce solutions.", "layers", "workspace.webp",
-          "<p>Meet project-specific needs, seasonal demand or sudden market shifts with confidence. We manage end-to-end recruitment, onboarding, training, payroll and workforce administration — so you can scale quickly without long-term commitments or compliance headaches.</p><p>For specialised or interim needs, our <b>Professional Staffing</b> services give you access to project-based and interim specialists across mainstream and niche technologies.</p>",
-          '''<h3>Industry focus</h3><ul class="ticks"><li>Process, Manufacturing & Mining</li><li>Pharmaceuticals & Healthcare</li><li>Energy — Renewable & Non-renewable</li><li>Media, Entertainment & Services</li><li>Engineering, Telecom & Construction</li><li>Real Estate & Infrastructure</li></ul>''',
-          "Hi ProFit Solutions, I need contract staffing support."),
-        block(3, "executive", "Executive Search", "Leaders who move your organisation forward.", "crown", "",
-          "<p>Senior hires shape strategy, culture and results. Our targeted executive search identifies visionary leaders through discreet market mapping, direct approach and in-depth assessment — so you get leaders who fit your vision, not just the job description.</p>",
-          '''<div class="feat"><div><b>Confidential search</b><p>Discreet outreach to passive, high-calibre leaders.</p></div><div><b>Market mapping</b><p>Clear view of available leadership talent and compensation.</p></div>
-          <div><b>Deep assessment</b><p>Leadership, competency and culture-fit evaluation.</p></div><div><b>Seamless integration</b><p>Offer management and onboarding support for a smooth start.</p></div></div>''',
-          "Hi ProFit Solutions, I'd like to discuss an executive search mandate."),
-        block(4, "campus", "Campus Recruitment", "Build your future workforce.", "cap", "",
-          "<p>Engage fresh, motivated talent through campus hiring programmes managed end-to-end by our team — from institute partnerships and pre-placement talks to assessments, interviews and offer roll-outs.</p>",
-          '<ul class="ticks"><li>Institute tie-ups & scheduling</li><li>Aptitude & technical assessments</li><li>Group discussions & interviews</li><li>Offer roll-out & joining follow-up</li></ul>',
-          "Hi ProFit Solutions, I'm interested in campus recruitment."),
-        block(5, "payroll", "Payroll Management", "Simplifying payroll, ensuring compliance, empowering your workforce.", "wallet", "office-cabin.webp",
-          "<p>We take the complexity out of payroll with tech-enabled, secure and precise outsourcing — from salary processing and reimbursements to statutory and tax compliance, delivered with complete confidentiality. Our solutions scale with startups, mid-sized businesses and large enterprises alike.</p>",
-          '''<h3>What we handle</h3><ul class="ticks"><li>Salary & reimbursement processing</li><li>Payslip generation & distribution</li><li>Employee tax planning & declarations</li><li>PF, ESIC & Professional Tax</li><li>Gratuity & leave encashment</li><li>Full & final settlements</li><li>Compliance filings & remittances</li><li>Payroll MIS & analytics</li><li>Audit support for payroll compliance</li></ul>
-          <div class="feat" style="margin-top:24px"><div><b>Secure & confidential</b><p>Encryption, secure transfers, strict access control and clear audit trails.</p></div>
-          <div><b>Seamless integration</b><p>Works with your HRIS, attendance and benefits systems — fewer manual reconciliations.</p></div></div>''',
-          "Hi ProFit Solutions, I'd like to know about your payroll services."),
-        block(6, "training", "Training & Skilling", "Reinvent your workforce, future-proof your business.", "book", "",
-          "<p>The key to sustainable growth is a workforce equipped with tomorrow's skills. We co-create, design and deliver tailored skilling programmes that enhance employability, productivity and retention — with measurable business outcomes.</p>",
-          '''<h3>Key differentiators</h3><div class="feat">
-          <div><b>Learner-centric</b><p>Personalised, engaging and employability-focused learning.</p></div><div><b>Industry-specific</b><p>Modules shaped by real-time talent market data.</p></div>
-          <div><b>Co-created</b><p>Designed with you to match your objectives and culture.</p></div><div><b>Full lifecycle</b><p>Needs analysis, content, delivery and impact evaluation.</p></div></div>
-          <h3>Areas of specialisation</h3><ul class="ticks"><li>Digital & IT — cloud, cybersecurity, data, AI/ML</li><li>Leadership development & coaching</li><li>Sales, customer service, HR & finance</li><li>Communication, problem-solving & adaptability</li></ul>''',
-          "Hi ProFit Solutions, I'm interested in training & skilling programmes."),
-        block(7, "consulting", "Business Consulting", "Strategy that turns people into performance.", "compass", "",
-          "<p>Strategic HR and business consulting to optimise operations and drive growth — from workforce planning and organisation design to building high-performance teams.</p>",
-          '<div class="feat"><div><b>Strategic planning</b><p>Long-term business and workforce strategy development.</p></div><div><b>Team development</b><p>Building and structuring high-performance teams.</p></div><div><b>Growth optimisation</b><p>Maximising business potential through people.</p></div><div><b>HR compliance support</b><p>Policies and processes aligned with labour laws.</p></div></div>',
-          "Hi ProFit Solutions, I'd like to discuss business consulting."),
-    ])
-    body = phero("office-cabin.webp", "Services", "Our Solutions",
-                 lines("Workforce", "solutions that", '<span class="hl">scale with you.</span>'),
-                 "Recruitment, staffing, payroll and skilling — comprehensive services designed to accelerate your business growth.",
-                 btn("#permanent", "Explore services") + btn(wa_link("Hi ProFit Solutions, I have a hiring requirement."), "WhatsApp us", "ghost", "wa")) + f'''
+    from html import escape
+    nav = "".join(f'<a href="#{c["id"]}"{" class=\"on\"" if i == 0 else ""}><span>0{i+1}</span>{c["title"]}</a>' for i, c in enumerate(CATS))
+    secs = []
+    for ci, c in enumerate(CATS):
+        cards, details = [], []
+        for k, x in enumerate(c["items"]):
+            cards.append(f'''<a class="scard rv d{k%3+1}" id="{x["id"]}" href="#{x["id"]}" data-modal="m-{x["id"]}">
+          <div class="top"><span class="icn">{ic(c["icon"])}</span><span class="num">{ci+1}.{k+1}</span></div>
+          <h3>{escape(x["title"])}</h3><div class="ssub">{escape(x["sub"])}</div><p>{escape(x["short"])}</p>
+          <span class="lm">Learn more {ic("arrow")}</span></a>''')
+            msg = f"Hi ProFit Solutions, I'd like to know more about {x['title']}."
+            details.append(f'''<template id="m-{x["id"]}"><span class="num">{escape(c["title"]).upper()} · {ci+1}.{k+1}</span><h2>{escape(x["title"])}</h2><div class="sub">{escape(x["sub"])}</div>
+          <div class="md-body">{x["html"]}</div>
+          <div class="foot">{btn(wa_link(msg), "Enquire on WhatsApp", "wa", "wa")}{btn("contact.html#form", "Send requirement", "line")}</div></template>''')
+        intro = "".join(f"<p>{escape(p)}</p>" for p in c["intro"])
+        secs.append(f'''
+<section class="cat" id="{c["id"]}">
+  <div class="cat-banner rv"><img src="assets/img/{c["banner"]}" alt="{escape(c["banner_alt"])}" loading="lazy"></div>
+  <div class="cat-head"><div><span class="eyebrow">0{ci+1} — {c["title"]}</span><h2 class="h2 rv">{c["title"]}</h2><div class="cat-lead rv">{escape(c["lead"])}</div></div>
+    <div class="rv">{intro}</div></div>
+  <div class="scards">{"".join(cards)}</div>
+  {"".join(details)}
+</section>''')
+    whyd = "".join(f'<div class="row rv"><span class="num">0{i+1}</span><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for i, (t, d) in enumerate(DOCX["why"]))
+    body = phero("remote-interview.webp" if False else None, "Services", "Human Resource Services",
+                 lines("Recruitment.", "Compliances.", '<span class="hl">Payroll.</span>'),
+                 "Discover the power of tailored HR services for your needs — comprehensive solutions designed to accelerate your business growth.",
+                 btn("#recruitment", "Explore services") + btn(wa_link("Hi ProFit Solutions, I'd like to discuss HR services for my business."), "WhatsApp us", "ghost", "wa")) + f'''
 <section class="sec"><div class="wrap svc-layout">
-  <aside class="svc-nav">{nav}<div class="help"><b>Not sure what you need?</b>Tell us your challenge and we'll recommend the right model.<a href="contact.html#form">Get free consultation →</a></div></aside>
-  <div>{blocks}</div>
+  <aside class="svc-nav">{nav}<div class="help"><b>Not sure what you need?</b>Tell us your challenge and we'll recommend the right service.<a href="contact.html#form">Get free consultation →</a></div></aside>
+  <div>{"".join(secs)}</div>
+</div></section>
+
+<section class="sec white"><div class="wrap why">
+  <div class="why-side"><span class="eyebrow">Why ProFit</span><h2 class="h2 rv">Why choose<br><span class="hl-navy">ProFit Solutions?</span></h2>
+    <p class="muted rv" style="margin-top:20px;max-width:400px">{escape(DOCX["why_lead"])}</p></div>
+  <div class="why-list">{whyd}</div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Industries we serve</span><h2 class="rv">Expertise across<br><span class="hl">sectors.</span></h2></div><p class="rv">Dedicated recruiters with deep domain knowledge for every industry we hire for.</p></div>
   <div class="ind-grid">{"".join(f'<div class="ind rv d{i%4+1}"><span class="num">{i+1:02d}</span><h4>{x}</h4></div>' for i, x in enumerate(INDUSTRIES))}</div>
 </div></section>
+
+<section class="sec-sm"><div class="wrap"><div class="simplify rv"><span class="eyebrow">Let's talk</span><h2>{escape(DOCX["cta_title"].title().replace("Hr", "HR").replace("Let'S", "Let's"))}</h2><p>{escape(DOCX["cta_text"])}</p>
+  <div class="ctas">{btn("contact.html#form", "Discuss your requirements")}{btn(wa_link("Hi ProFit Solutions, I'd like to simplify our HR operations."), "WhatsApp us", "wa", "wa")}</div></div></div></section>
+
+<div class="modal" id="svc-modal" aria-hidden="true"><div class="modal-bg" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Service details"><button class="modal-x" data-close aria-label="Close">{ic("x")}</button><div class="modal-body"></div></div></div>
 '''
-    page("services.html", "Services | Recruitment, Staffing, Payroll & Training — ProFit Solutions",
-         "Permanent recruitment, contract staffing, executive search, campus hiring, payroll management, training & skilling and business consulting by ProFit Solutions.", body)
+    page("services.html", "Services | Recruitment, Compliances, Payroll & HR Services — ProFit Solutions",
+         "ProFit Solutions services: recruitment, statutory, factory, payroll, vendor and establishment compliance, compliance audits, payroll outsourcing and solutions for every business size, global payroll, training and HR consulting.", body)
 
 # ------------------------------------------------------------------ CAREERS & REVIEWS
 def careers():
@@ -430,11 +419,11 @@ def careers():
         ("Sales Executive", "sales", "Ahmedabad", "1–3 yrs", "FMCG", True),
         ("Production Supervisor", "mfg", "Sanand / Changodar", "3–6 yrs", "Manufacturing", False),
         ("Software Developer (Full Stack)", "it", "Ahmedabad / Hybrid", "2–5 yrs", "IT & Software", True),
-        ("Accounts Executive", "fin", "Ahmedabad", "1–4 yrs", "BFSI", False),
+        ("Accounts Executive", "fin", "Ahmedabad", "1–4 yrs", "Finance & Accounting", False),
         ("Warehouse Executive", "mfg", "Ahmedabad", "1–3 yrs", "Logistics", False),
         ("QA / QC Officer", "mfg", "Ahmedabad", "2–5 yrs", "Pharmaceuticals", False),
         ("HR Recruiter (In-house – ProFit)", "hr", "Nikol, Ahmedabad", "0–2 yrs", "Join our team", True),
-        ("Relationship Manager", "fin", "Gujarat", "2–5 yrs", "Banking", False),
+        ("Accountant", "fin", "Ahmedabad", "2–5 yrs", "Finance & Accounting", False),
     ]
     jhtml = "".join(f'''<div class="job rv" data-cat="{c}"><div><h3>{t}</h3><div class="meta"><span>{ic("pin","")}{l}</span><span>{e}</span><span>{ind}</span>{'<span class="hot">Urgent</span>' if hot else ''}</div></div>
       <a class="btn btn-navy" href="#apply" data-apply="{t}">Apply now<span class="ic">{ic("arrow")}</span></a></div>''' for t, c, l, e, ind, hot in jobs)
@@ -460,7 +449,7 @@ def careers():
 <section class="sec" id="openings"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Current openings</span><h2 class="rv">Find the role<br>that <span class="hl-navy">fits you.</span></h2></div>
     <p class="rv">New positions are added every week. Don't see your role? Send a general application and we'll match you when the right one comes up.</p></div>
-  <div class="filters"><button class="on" data-f="all">All roles</button><button data-f="sales">Sales</button><button data-f="it">IT</button><button data-f="mfg">Manufacturing &amp; Ops</button><button data-f="fin">Finance &amp; BFSI</button><button data-f="hr">HR</button></div>
+  <div class="filters"><button class="on" data-f="all">All roles</button><button data-f="sales">Sales</button><button data-f="it">IT</button><button data-f="mfg">Manufacturing &amp; Ops</button><button data-f="fin">Finance &amp; Accounting</button><button data-f="hr">HR</button></div>
   <div class="jobs">{jhtml}</div>
 </div></section>
 
@@ -471,9 +460,14 @@ def careers():
 
 <section class="sec" id="apply"><div class="wrap split" style="align-items:start">
   <div><span class="eyebrow">Apply now</span><h2 class="h2 rv">Send us your<br><span class="hl-navy">profile.</span></h2>
-    <p class="rv muted" style="margin-top:22px;font-size:17px">Fill in your details and they'll reach our recruitment team on WhatsApp instantly. You can attach your resume in the chat, or email it to <a href="mailto:{EMAIL}" style="color:var(--navy-3);font-weight:700">{EMAIL}</a>.</p>
-    <div class="band rv" style="margin-top:30px"><img src="assets/img/find-hire-grow.webp" alt="Find. Hire. Grow." loading="lazy"></div></div>
-  <form class="form-card rv" data-wa="📄 *New Job Application — ProFit Solutions website*">
+    <p class="rv muted" style="margin-top:22px;font-size:17px">Fill in your details and they'll reach our recruitment team directly on WhatsApp at <a href="https://wa.me/{WA_JOBS}" target="_blank" rel="noopener" style="color:var(--navy-3);font-weight:700">{WA_JOBS_DISP}</a>. You can attach your resume in the chat, or email it to <a href="mailto:{EMAIL}" style="color:var(--navy-3);font-weight:700">{EMAIL}</a>.</p>
+    <ol class="how rv">
+      <li><b>Fill the form</b><span>Your name, phone, experience and the role you want.</span></li>
+      <li><b>Send on WhatsApp</b><span>The details open in WhatsApp — attach your resume and hit send.</span></li>
+      <li><b>Hear from our recruiter</b><span>We match your profile and call you for suitable openings.</span></li>
+    </ol>
+    <a class="cbox wa rv" style="margin-top:24px" href="https://wa.me/{WA_JOBS}" target="_blank" rel="noopener"><span class="icn">{WA_SVG}</span><span><small>Job applications · WhatsApp</small><b>{WA_JOBS_DISP}</b></span></a></div>
+  <form class="form-card rv" data-wa="📄 *New Job Application — ProFit Solutions website*" data-number="{WA_JOBS}">
     <h3>Job application</h3><p class="muted" style="margin:0">Takes less than a minute.</p>
     <div class="fgrid">
       <div class="field"><label for="c-name">Full name *</label><input id="c-name" name="Name" required></div>
@@ -504,13 +498,13 @@ def careers():
 def contact():
     faqs = [
         ("How quickly can you share candidate profiles?", "For most roles we share the first set of screened profiles within 3–7 working days, depending on seniority and niche skills."),
-        ("Which industries and locations do you hire for?", "We hire across manufacturing, IT, logistics, pharma, construction, BFSI, FMCG and more — for locations across Gujarat and pan-India."),
+        ("Which industries and locations do you hire for?", "We hire across manufacturing, IT, logistics, pharma, construction, finance & accounting, FMCG and more — for locations across Gujarat and pan-India."),
         ("Do you charge candidates any fee?", "No. ProFit Solutions never charges job seekers. Our services are paid for by the hiring company."),
-        ("What engagement models do you offer?", "Permanent recruitment, contract staffing, executive search, campus hiring, payroll outsourcing and training — individually or as a combined package."),
+        ("What services do you offer?", "Recruitment (permanent, contract, executive and campus hiring), compliances (statutory, factory, payroll, vendor and establishment compliance, audits), payroll outsourcing and solutions, training and HR consulting — individually or as a combined package."),
         ("Do you offer a replacement guarantee?", "Yes, permanent placements come with a replacement period. Exact terms are shared in our service agreement."),
     ]
     f = "".join(f'<details class="rv"{" open" if i == 0 else ""}><summary>{q}<i></i></summary><p>{a}</p></details>' for i, (q, a) in enumerate(faqs))
-    body = phero("consultation.webp", "Contact Us", "Contact · Ahmedabad",
+    body = phero(None, "Contact Us", "Contact · Ahmedabad",
                  lines("Ready to find", "your next", '<span class="hl">great hire?</span>'),
                  "Let's connect. Tell us what you need — our team usually responds within a few working hours.",
                  btn(wa_link("Hi ProFit Solutions, I'd like to connect."), "Chat on WhatsApp", "wa", "wa") + btn(f"tel:{TEL}", "Call now", "ghost", "phone")) + f'''
@@ -521,7 +515,7 @@ def contact():
     <h2 class="h2 rv" style="margin-bottom:20px">Let's <span class="hl-navy">talk.</span></h2>
     <a class="cbox wa rv" href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="icn">{WA_SVG}</span><span><small>WhatsApp</small><b>{WA_DISP}</b></span></a>
     <a class="cbox rv" href="tel:{TEL}"><span class="icn">{ic("phone")}</span><span><small>Call us</small><b>{PHONE}</b></span></a>
-    <a class="cbox rv" href="tel:{TEL2}"><span class="icn">{ic("phone")}</span><span><small>Alternate number</small><b>{PHONE2}</b></span></a>
+    <a class="cbox rv" href="tel:{TEL2}"><span class="icn">{ic("phone")}</span><span><small>Alternate number · Job applications</small><b>{PHONE2}</b></span></a>
     <div class="cbox rv"><span class="icn">{ic("mail")}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a><a href="mailto:{EMAIL2}">{EMAIL2}</a></span></div>
     <div class="cbox rv"><span class="icn">{ic("pin")}</span><span><small>Office</small><b>{ADDR}</b></span></div>
     <div class="cbox rv"><span class="icn">{ic("clock")}</span><span><small>Business hours</small><b>{HOURS}</b></span></div>
@@ -534,7 +528,7 @@ def contact():
       <div class="field"><label for="f-co">Company</label><input id="f-co" name="Company"></div>
       <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" name="Phone" type="tel" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email"></div>
-      <div class="field"><label for="f-svc">Service needed</label><select id="f-svc" name="Service">{"".join(f"<option>{s[1]}</option>" for s in SERVICES)}<option>Business Consulting</option><option>Other</option></select></div>
+      <div class="field"><label for="f-svc">Service needed</label><select id="f-svc" name="Service">{"".join(f'<optgroup label="{c["title"]}">' + "".join(f"<option>{x['title']}</option>" for x in c["items"]) + "</optgroup>" for c in CATS)}<option>Other</option></select></div>
       <div class="field"><label for="f-n">No. of positions</label><select id="f-n" name="Positions"><option>1</option><option>2–5</option><option>6–20</option><option>20+</option></select></div>
       <div class="field full"><label for="f-msg">Requirement details</label><textarea id="f-msg" name="Message" placeholder="Role, location, experience, budget, timeline…"></textarea></div>
     </div>
@@ -545,7 +539,7 @@ def contact():
 </div></section>
 
 <section class="sec-sm"><div class="wrap"><div class="map rv">
-  <iframe title="ProFit Solutions office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Gravity%20Retail%20%26%20Work%20Spaces%2C%20Nikol%2C%20Ahmedabad%20380028&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+  <iframe title="ProFit Solutions office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=402%20Gravity%20Retail%20%26%20Work%20Spaces%2C%20Nikol%2C%20Ahmedabad%20380028&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
 </div></div></section>
 
 <section class="sec"><div class="wrap why">
@@ -555,7 +549,7 @@ def contact():
 </div></section>
 '''
     page("contact.html", "Contact Us | ProFit Solutions — Recruitment Agency in Ahmedabad",
-         "Contact ProFit Solutions, Nikol, Ahmedabad. Call +91 78610 21958 / +91 99242 91958, WhatsApp +91 76229 27564 or email info@profitsolutions.co.in for recruitment, staffing and payroll services.", body)
+         "Contact ProFit Solutions, Nikol, Ahmedabad. Call or WhatsApp +91 78610 21958, call +91 99242 91958, or email info@profitsolutions.co.in for recruitment, compliance and payroll services.", body)
 
 if __name__ == "__main__":
     home(); about(); services(); careers(); contact()

@@ -1,5 +1,5 @@
 (() => {
-  const WA = "917622927564";
+  const WA = "917861021958";
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
@@ -79,6 +79,7 @@
     imgs.forEach((im, j) => im.classList.toggle("on", i === j));
     const it = items[i];
     if (pTitle) { pTag.textContent = it.dataset.tag; pTitle.textContent = $("h3", it).textContent; pText.textContent = it.dataset.desc; }
+    const lm = $(".svc-panel a.more"); if (lm && it.dataset.href) lm.href = it.dataset.href;
   };
   items.forEach((it, i) => { it.addEventListener("mouseenter", () => setSvc(i)); it.addEventListener("click", () => setSvc(i)); });
 
@@ -98,7 +99,7 @@
     const spy = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
     }), { rootMargin: "-40% 0px -55% 0px" });
-    $$(".svc-block").forEach(b => spy.observe(b));
+    $$(".svc-block, .cat").forEach(b => spy.observe(b));
   }
 
   /* job filters */
@@ -117,7 +118,7 @@
     e.preventDefault();
     const data = new FormData(f), lines = [f.dataset.wa];
     for (const [k, v] of data) if (String(v).trim()) lines.push(`*${k}:* ${v}`);
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    window.open(`https://wa.me/${f.dataset.number || WA}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
     const ok = $(".form-ok", f); ok && ok.classList.add("on");
     f.reset();
   }));
@@ -125,6 +126,67 @@
   /* peek WhatsApp bubble once */
   const wf = $(".wa-float");
   if (wf) { setTimeout(() => wf.classList.add("peek"), 3500); setTimeout(() => wf.classList.remove("peek"), 9000); }
+
+
+  /* services modal */
+  const modal = $("#svc-modal");
+  if (modal) {
+    const body = $(".modal-body", modal);
+    let last = null;
+    const open = (id, push = true) => {
+      const t = document.getElementById("m-" + id);
+      if (!t) return false;
+      last = document.activeElement;
+      body.innerHTML = ""; body.appendChild(t.content.cloneNode(true));
+      $(".modal-card", modal).scrollTop = 0;
+      modal.classList.add("on"); modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      if (push) history.replaceState(null, "", "#" + id);
+      setTimeout(() => $(".modal-x", modal).focus(), 50);
+      return true;
+    };
+    const close = () => {
+      modal.classList.remove("on"); modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      history.replaceState(null, "", location.pathname);
+      last && last.focus && last.focus();
+    };
+    $$("[data-modal]").forEach(c => c.addEventListener("click", e => { e.preventDefault(); open(c.id); }));
+    $$("[data-close]", modal).forEach(b => b.addEventListener("click", close));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("on")) close(); });
+    body.addEventListener("click", e => { if (e.target.closest("a")) setTimeout(close, 50); });
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      const card = document.getElementById(id);
+      if (card && card.matches("[data-modal]")) {
+        card.scrollIntoView({ block: "center" });
+        card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600);
+        open(id, false);
+      }
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
+  /* custom cursor */
+  if (matchMedia("(pointer:fine)").matches) {
+    const ring = $(".cur-ring"), dot = $(".cur-dot");
+    if (ring && dot) {
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      document.addEventListener("mousemove", e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px,${my}px)`;
+        document.body.classList.add("cur-on");
+        const t = e.target;
+        document.body.classList.toggle("cur-hover", !!t.closest("a,button,summary,label,select,input,textarea,[data-modal],.svc-item"));
+        document.body.classList.toggle("cur-dark", !!t.closest(".hero,.footer,.cta,.dark,.modal-bg,.tst"));
+      });
+      document.addEventListener("mouseleave", () => document.body.classList.remove("cur-on"));
+      const loop = () => { rx += (mx - rx) * .2; ry += (my - ry) * .2; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
+      loop();
+    }
+  }
 
   const y = $("#yr"); y && (y.textContent = new Date().getFullYear());
 })();
