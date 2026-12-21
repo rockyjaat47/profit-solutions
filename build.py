@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "5"  # bump on deploy to bust caches
+V = "6"  # bump on deploy to bust caches
 
 PHONE = "+91 78610 21958"
 TEL = "+917861021958"

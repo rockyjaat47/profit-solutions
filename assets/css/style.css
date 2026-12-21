@@ -606,3 +606,32 @@ body.menu-open .wa-float,body.menu-open .to-top{opacity:0;pointer-events:none}
 .cinfo,.cinfo>*,.cbox>div{min-width:0}
 .cbox b,.cbox a{overflow-wrap:anywhere}
 @media (max-width:640px){.cbox{padding:18px;gap:14px;grid-template-columns:44px 1fr}.cbox .icn{width:44px;height:44px;border-radius:13px}.cbox b,.cbox a{font-size:14.5px}.cbox small{font-size:10px;letter-spacing:.1em}}
+
+/* ===== v6 mobile polish ===== */
+.stat b span{font-size:inherit;color:inherit;font-weight:inherit}
+.svc-panel .more{white-space:nowrap}
+@media (max-width:640px){
+  .stat{padding:22px 18px}
+  .stat b{font-size:34px}
+  .stat>span{font-size:12.5px}
+  .step{padding:24px 22px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+  .step .big{font-size:40px;grid-row:span 2}
+  .step h3{font-size:20px;margin:2px 0 6px}
+  .step p{font-size:14.5px}
+  .f-top{grid-template-columns:1fr 1fr!important;gap:30px 20px!important}
+  .f-top>div:first-child,.f-top>div:last-child{grid-column:1/-1}
+  .f-bot{flex-direction:column;gap:6px;text-align:left}
+  .pillar{padding:24px}
+  .cta{padding:40px 24px}
+}
+@media (max-width:640px){
+  .hero.phero{min-height:0}
+  .phero .wrap{padding:120px 0 10px}
+  .phero .hero-foot{margin-top:24px}
+  .faq summary,details summary{font-size:17px}
+  .scard{padding:22px}
+  .scard h3{font-size:21px}
+  .cat{margin-bottom:60px}
+  .cat-banner{border-radius:18px;margin-bottom:24px}
+}
+@media (max-width:640px){.phero .hero-foot{display:none}.phero .wrap{padding-bottom:44px}}
