@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-V = "4"  # bump on deploy to bust caches
+V = "5"  # bump on deploy to bust caches
 
 PHONE = "+91 78610 21958"
 TEL = "+917861021958"
@@ -345,7 +345,7 @@ def about():
 
 <section class="sec white"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Our values</span><h2 class="rv">What we<br><span class="hl-navy">stand for.</span></h2></div><p class="rv">Four principles that shape every search, every shortlist and every client relationship.</p></div>
-  <div class="pillars" style="grid-template-columns:repeat(4,1fr);margin-top:0">{v}</div>
+  <div class="pillars p4" style="margin-top:0">{v}</div>
 </div></section>
 
 

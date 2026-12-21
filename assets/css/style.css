@@ -573,3 +573,36 @@ body.modal-open{overflow:hidden}
 @media (max-width:1100px){.mega{display:none}}
 @media (max-width:900px){.cat-head{grid-template-columns:1fr;gap:10px}.tst-score{width:auto}}
 @media (max-width:640px){.scards{grid-template-columns:1fr}.md-body .ticks{grid-template-columns:1fr}.modal{padding:0;place-items:end center}.modal-card{border-radius:24px 24px 0 0;padding:30px 22px;max-height:92vh}.modal-x{margin:-10px -8px 0 0}.simplify{padding:38px 22px}.f-logo-card img{width:160px}.f-logo{gap:16px}}
+
+/* ===== v5 mobile fixes ===== */
+.mobile-nav{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:transform .55s var(--ease),visibility 0s linear .55s;padding:110px 24px 110px}
+.menu-open .mobile-nav{visibility:visible;transition:transform .55s var(--ease),visibility 0s}
+.mobile-nav a.m{font-size:clamp(26px,7.5vw,34px);padding:12px 0}
+.mobile-nav .m-sub{padding:16px 0 4px}
+.mobile-nav .btn{margin-top:18px}
+body.menu-open{overflow:hidden}
+body.menu-open .wa-float,body.menu-open .to-top{opacity:0;pointer-events:none}
+@media (max-width:640px){
+  .eyebrow{letter-spacing:.12em;font-size:11px}
+  .hero .eyebrow{flex-wrap:wrap;line-height:1.5}
+  .hero h1{font-size:clamp(40px,12vw,56px);margin:16px 0 18px}
+  .hero .lead{font-size:16px;line-height:1.6}
+  .phero h1{font-size:clamp(38px,11vw,54px)}
+  .phero .wrap{padding:130px 0 24px}
+  .header .wrap{gap:10px}
+  .brand{min-width:0}
+  .brand b{font-size:18px}
+  .brand img{width:40px;height:40px}
+  .brand small{font-size:7.5px;letter-spacing:.1em;white-space:nowrap}
+  .burger{width:48px;height:48px;flex:none}
+  .wa-float{right:16px;bottom:16px}
+  .wa-float .bubble{max-width:calc(100vw - 110px)}
+  .h2{font-size:clamp(30px,8.5vw,40px)}
+  .sec{padding:70px 0}
+}
+.pillars.p4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.pillars.p4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pillars.p4{grid-template-columns:1fr}}
+.cinfo,.cinfo>*,.cbox>div{min-width:0}
+.cbox b,.cbox a{overflow-wrap:anywhere}
+@media (max-width:640px){.cbox{padding:18px;gap:14px;grid-template-columns:44px 1fr}.cbox .icn{width:44px;height:44px;border-radius:13px}.cbox b,.cbox a{font-size:14.5px}.cbox small{font-size:10px;letter-spacing:.1em}}
